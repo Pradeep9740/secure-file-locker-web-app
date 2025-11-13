@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home | Secure File Locker</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px 50px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-size: 28px;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        nav {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        nav a, nav button {
+            text-decoration: none;
+            color: #fff;
+            font-size: 18px;
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover, nav button:hover {
+            background: #fff;
+            color: #3498db;
+            transform: scale(1.05);
+        }
+
+        .nav-extra {
+            margin-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .nav-extra a {
+            font-size: 16px;
+            color: #e0e0e0;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-extra a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        form {
+            margin: 0;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px;
+            }
+            h2 {
+                font-size: 22px;
+            }
+            nav a, nav button {
+                font-size: 16px;
+                padding: 10px;
+            }
+            .nav-extra a {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome to Secure File Locker</h2>
+
+        <!-- Main navigation for logged-in users -->
+        <nav>
+            <a th:href="@{/upload}">📤 Upload File</a>
+            <a th:href="@{/files/dashboard}">📁 View Files</a>
+            <form th:action="@{/logout}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <button type="submit">🚪 Logout</button>
+            </form>
+        </nav>
+
+        <!-- Extra navigation for public pages -->
+        <div class="nav-extra">
+            <a th:href="@{/about}">ℹ️ About</a>
+            <a th:href="@{/contact}">📞 Contact</a>
+            <a th:href="@{/login}">🔐 Login</a>
+            <a th:href="@{/register}">📝 Register</a>
+        </div>
+    </div>
+</body>
+</html>

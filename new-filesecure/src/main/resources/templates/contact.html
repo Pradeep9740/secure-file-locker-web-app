@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - FileSecure</title>
+    <link rel="stylesheet" th:href="@{/css/site.css}" />
+</head>
+<body>
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <div class="brand">
+          <span class="brand-badge">FS</span>
+          <span>FileSecure</span>
+        </div>
+        <div class="nav-links">
+          <a th:href="@{'/'}">Home</a>
+          <a th:href="@{'/about'}">About</a>
+          <a th:href="@{'/contact'}">Contact</a>
+          <a th:href="@{'/upload'}">Upload</a>
+          <a th:href="@{'/files/dashboard'}">Dashboard</a>
+        </div>
+        <div class="auth-links">
+          <a th:href="@{'/login'}" class="btn btn-secondary">Login</a>
+          <a th:href="@{'/register'}" class="btn btn-primary">Register</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="page-header">
+      <div class="container">
+        <h1 class="title">Contact Us</h1>
+        <p class="subtitle">We’d love to hear from you. Reach out anytime.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid">
+          <div class="col-6">
+            <div class="card">
+              <h3>Get in touch</h3>
+              <ul class="contact-list">
+                <li><span class="chip">Email</span> <a href="mailto:support@filesecure.com">support@filesecure.com</a></li>
+                <li><span class="chip">Phone</span> <span class="muted">+1 (800) 123-4567</span></li>
+                <li><span class="chip">Address</span> <span class="muted">123 Security Lane, Suite 100, Tech City</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="card">
+              <h3>Support hours</h3>
+              <p class="muted">Mon–Fri · 9:00–18:00 (local)</p>
+              <p class="muted">We respond within one business day.</p>
+              <div style="margin-top:12px;">
+                <a class="btn btn-primary" href="mailto:support@filesecure.com">Email Support</a>
+                <a class="btn btn-secondary" th:href="@{'/home'}">Back to Home</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">© FileSecure</div>
+    </footer>
+  </body>
+</html>

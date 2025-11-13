@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title th:text="${file.originalFilename} + ' • Preview'">File Preview</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .header { display:flex; align-items:center; justify-content:space-between; margin-bottom: 16px; }
+        .actions a { margin-right: 12px; }
+        .preview-area { border: 1px solid #ddd; padding: 12px; border-radius: 6px; }
+        img { max-width: 100%; height: auto; }
+        iframe { width: 100%; height: 80vh; border: none; }
+        pre { white-space: pre-wrap; word-wrap: break-word; }
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+</head>
+<body>
+<div class="header">
+    <div>
+        <h2 th:text="${file.originalFilename}">File Name</h2>
+        <div><small th:text="${file.fileType}">mime/type</small></div>
+    </div>
+    <div class="actions">
+        <a th:href="@{/files/dashboard}">Back to Dashboard</a>
+        <a th:href="@{/files/download/{id}(id=${file.id})}">Download</a>
+    </div>
+    
+    
+    
+    
+</div>
+
+<div class="preview-area">
+    <!-- Images -->
+    <div th:if="${#strings.startsWith(file.fileType, 'image/')}">
+        <img th:src="@{/files/stream/{id}(id=${file.id})}" alt="Image preview" />
+    </div>
+
+    <!-- PDF -->
+    <div th:if="${file.fileType == 'application/pdf' || #strings.contains(file.fileType, 'pdf')}">
+        <iframe th:src="@{/files/stream/{id}(id=${file.id})}"></iframe>
+    </div>
+
+    <!-- Text-like files (txt, json, csv, html, xml) -->
+    <div th:if="${#strings.startsWith(file.fileType, 'text/') || #strings.contains(file.fileType, 'json') || #strings.contains(file.fileType, 'csv') || #strings.contains(file.fileType, 'xml') || #strings.contains(file.fileType, 'html')}">
+        <iframe th:src="@{/files/stream/{id}(id=${file.id})}"></iframe>
+    </div>
+
+    <!-- Fallback for other types -->
+    <div th:if="${!(#strings.startsWith(file.fileType, 'image/') || file.fileType == 'application/pdf' || #strings.contains(file.fileType, 'pdf') || #strings.startsWith(file.fileType, 'text/') || #strings.contains(file.fileType, 'json') || #strings.contains(file.fileType, 'csv') || #strings.contains(file.fileType, 'xml') || #strings.contains(file.fileType, 'html'))}">
+        <p>Preview is not available for this file type. You can still download the file.</p>
+        <p>
+            <a th:href="@{/files/download/{id}(id=${file.id})}">Download</a>
+        </p>
+    </div>
+</div>
+
+</body>
+</html>

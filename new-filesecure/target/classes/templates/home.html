@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+	<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - FileSecure</title>
+  <style>
+    :root { --bg: #0f172a; --bg-soft: #111827; --primary: #4f46e5; --primary-hover: #4338ca; --text: #e5e7eb; --muted: #9ca3af; --card: #1f2937; --border: #374151; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji'; background: linear-gradient(135deg, #0f172a 0%, #111827 100%); color: var(--text); }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+    .navbar { position: sticky; top: 0; backdrop-filter: saturate(140%) blur(8px); background: rgba(17, 24, 39, 0.6); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand-badge { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #4f46e5, #06b6d4); display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; }
+    .nav-links { display: flex; gap: 14px; }
+    .nav-links a { padding: 8px 10px; border-radius: 8px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    .hero { padding: 80px 20px 40px; text-align: center; }
+    .title { font-size: clamp(28px, 4vw, 44px); margin: 0 0 12px; font-weight: 800; }
+    .subtitle { margin: 0 auto; max-width: 720px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+    .cta { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 10px; font-weight: 600; border: 1px solid transparent; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.05); }
+    .section { padding: 30px 20px; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); line-height: 1.6; }
+    .footer { border-top: 1px solid var(--border); color: var(--muted); text-align: center; padding: 20px; }
+  </style>
+  <link rel="icon" th:href="@{'/favicon.ico'}" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-badge">FS</span>
+        <span>FileSecure</span>
+      </div>
+      <div class="nav-links">
+        <a th:href="@{'/'}">Home</a>
+        <a th:href="@{'/about'}">About</a>
+        <a th:href="@{'/contact'}">Contact</a>
+		<div sec:authorize="isAuthenticated()">
+			<a th:href="@{'/upload'}">Upload</a>
+			<a th:href="@{'/files/dashboard'}">Dashboard</a>
+		</div>
+      </div>
+	  <div class="auth-links">
+		<div sec:authorize="!isAuthenticated()">
+			<a th:href="@{'/login'}" class="btn btn-secondary">Login</a>
+			<a th:href="@{'/register'}" class="btn btn-primary">Register</a>
+		</div>
+		<div sec:authorize="isAuthenticated()">
+			<form th:action="@{/logout}" method="post" style="display: inline;">
+				<button type="submit" class="btn btn-primary">Logout</button>
+			</form>
+		</div>
+	  </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <h1 class="title">Secure file storage and sharing, simplified</h1>
+      <p class="subtitle">Store, organize, and share files confidently with role-based access and a clean, intuitive dashboard designed for speed and reliability.</p>
+      <div class="cta">
+        <a class="btn btn-primary" th:href="@{'/upload'}">Start Uploading</a>
+        <a class="btn btn-secondary" th:href="@{'/files/dashboard'}">Open Dashboard</a>
+        <a class="btn btn-secondary" th:href="@{'/register'}">Create Account</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="features">
+        <div class="card">
+          <h3>Secure by default</h3>
+          <p>Files are protected with sensible access rules. You control who can view and download.</p>
+        </div>
+        <div class="card">
+          <h3>Simple sharing</h3>
+          <p>Create links and manage permissions from a streamlined dashboard with minimal clicks.</p>
+        </div>
+        <div class="card">
+          <h3>Fast and reliable</h3>
+          <p>Optimized storage ensures quick uploads and dependable access whenever you need it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">© 2025 FileSecure</div>
+  </footer>
+</body>
+</html>

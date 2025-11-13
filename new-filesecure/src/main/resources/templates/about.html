@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - FileSecure</title>
+    <link rel="stylesheet" th:href="@{/css/site.css}" />
+</head>
+<body>
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <div class="brand">
+          <span class="brand-badge">FS</span>
+          <span>FileSecure</span>
+        </div>
+        <div class="nav-links">
+          <a th:href="@{'/'}">Home</a>
+          <a th:href="@{'/about'}">About</a>
+          <a th:href="@{'/contact'}">Contact</a>
+          <a th:href="@{'/upload'}">Upload</a>
+          <a th:href="@{'/files/dashboard'}">Dashboard</a>
+        </div>
+        <div class="auth-links">
+          <a th:href="@{'/login'}" class="btn btn-secondary">Login</a>
+          <a th:href="@{'/register'}" class="btn btn-primary">Register</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="page-header">
+      <div class="container">
+        <h1 class="title">About FileSecure</h1>
+        <p class="subtitle">Secure file storage and sharing, built for modern teams.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid">
+          <div class="col-8">
+            <div class="card">
+              <h3>Our Mission</h3>
+              <p class="muted">We help individuals and businesses store, organize, and share files confidently. With privacy-first design and simple workflows, FileSecure keeps your data safe without getting in your way.</p>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="card">
+              <h3>At a Glance</h3>
+              <ul class="contact-list">
+                <li><span class="chip">Encryption</span><span class="muted">End-to-end</span></li>
+                <li><span class="chip">Access</span><span class="muted">Role-based</span></li>
+                <li><span class="chip">Uptime</span><span class="muted">99.9%</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="card">
+              <h3>Why FileSecure</h3>
+              <p class="muted">Designed for speed and reliability with robust auditing and secure sharing. Whether you’re a solo creator or an enterprise team, FileSecure adapts to your scale.</p>
+              <div style="margin-top:12px;">
+                <a class="btn btn-primary" th:href="@{'/upload'}">Start Uploading</a>
+                <a class="btn btn-secondary" th:href="@{'/files/dashboard'}">Open Dashboard</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">© FileSecure</div>
+    </footer>
+  </body>
+</html>
